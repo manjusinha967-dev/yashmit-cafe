@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashmit Singh Cafe — Premium Coffee & Experience</title>
+    <meta name="description" content="Yashmit Singh Cafe — premium coffee, bakery, and hotel-style facilities in Muzaffarpur. Order online via WhatsApp +91 8210493461.">
+    <meta property="og:title" content="Yashmit Singh Cafe — Premium Coffee & Facilities">
+    <meta property="og:description" content="Premium coffee, cozy rooms, spa, pool, gym, and sports courts. Order via WhatsApp +91 8210493461.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1442512595331-e89e5f5cb0d0?w=1200&h=600&fit=crop">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Yashmit Singh Cafe",
+        "telephone": "+918210493461",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Krishna Puri Sekhpur",
+            "addressLocality": "Ahiyapur",
+            "addressRegion": "Muzaffarpur",
+            "addressCountry": "IN"
+        }
+    }
+    </script>
+    <style>
+        :root {
+            --cream: #f5efe6;
+            --warm-white: #fdfaf6;
+            --espresso: #1c0f0a;
+            --dark-brown: #2e1a0e;
+            --medium-brown: #6b3a1f;
+            --caramel: #c97d3a;
+            --gold: #d4a843;
+            --light-gold: #e8c97a;
+            --text-main: #1c0f0a;
+            --text-muted: #7a5c47;
+            --border: #e8d9c8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--warm-white);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* ── CURSOR ── */
+        body { cursor: none; }
+        .cursor {
+            width: 10px; height: 10px;
+            background: var(--caramel);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            z-index: 9999; transform: translate(-50%,-50%);
+            transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+        }
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1.5px solid var(--caramel);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            z-index: 9998; transform: translate(-50%,-50%);
+            transition: transform 0.12s ease, width 0.3s, height 0.3s;
+        }
+
+        /* ── LOADER ── */
+        .loader {
+            position: fixed; inset: 0;
+            background: var(--espresso);
+            z-index: 9000;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 16px;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-icon { font-size: 3rem; animation: steam 1.5s ease-in-out infinite; }
+        .loader-text {
+            font-family: 'Playfair Display', serif;
+            color: var(--light-gold);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        @keyframes steam {
+            0%,100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 500;
+            padding: 0 5%;
+            transition: all 0.4s ease;
+        }
+        header.scrolled {
+            background: rgba(28,15,10,0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 80px; max-width: 1400px; margin: 0 auto;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 14px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--caramel), var(--gold));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 20px rgba(201,125,58,0.4);
+        }
+        .logo-words h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; font-weight: 700;
+            color: white; letter-spacing: 1px;
+        }
+        .logo-words span {
+            font-size: 0.7rem; color: var(--light-gold);
+            letter-spacing: 3px; text-transform: uppercase;
+            display: block;
+        }
+        nav ul {
+            display: flex; list-style: none; gap: 2.5rem;
+        }
+        nav a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none; font-size: 0.85rem;
+            letter-spacing: 2px; text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        nav a::after {
+            content: ''; position: absolute;
+            bottom: -4px; left: 0; width: 0; height: 1px;
+            background: var(--caramel);
+            transition: width 0.3s;
+        }
+        nav a:hover { color: var(--light-gold); }
+        nav a:hover::after { width: 100%; }
+        .cart-btn {
+            background: none; border: 1.5px solid rgba(255,255,255,0.3);
+            border-radius: 50px; padding: 8px 20px;
+            color: white; cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.85rem; letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .cart-btn:hover {
+            background: var(--caramel);
+            border-color: var(--caramel);
+        }
+        .cart-badge {
+            background: var(--gold);
+            color: var(--espresso);
+            border-radius: 50%; width: 20px; height: 20px;
+            font-size: 0.75rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            height: 100vh; min-height: 700px;
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1442512595331-e89e5f5cb0d0?w=1600&h=900&fit=crop') center/cover;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(160deg, rgba(28,15,10,0.75) 0%, rgba(46,26,14,0.6) 60%, rgba(28,15,10,0.85) 100%);
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            text-align: center; padding: 0 5%;
+            max-width: 800px;
+        }
+        .hero-eyebrow {
+            font-size: 0.75rem; letter-spacing: 6px;
+            text-transform: uppercase; color: var(--light-gold);
+            margin-bottom: 20px;
+            opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900; color: white;
+            line-height: 1.05; letter-spacing: -1px;
+            margin-bottom: 24px;
+            opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+        }
+        .hero-title em {
+            font-style: italic; color: var(--light-gold);
+        }
+        .hero-sub {
+            font-size: 1.1rem; color: rgba(255,255,255,0.75);
+            font-weight: 300; letter-spacing: 1px;
+            margin-bottom: 48px;
+            opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+        }
+        .hero-buttons {
+            display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+            opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--caramel), var(--gold));
+            color: var(--espresso);
+            padding: 16px 40px; border: none; border-radius: 50px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 8px 30px rgba(201,125,58,0.5);
+            transition: all 0.3s; text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(201,125,58,0.6);
+        }
+        .btn-outline {
+            background: transparent;
+            color: white; padding: 16px 40px;
+            border: 1.5px solid rgba(255,255,255,0.4);
+            border-radius: 50px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem; font-weight: 500; letter-spacing: 2px;
+            text-transform: uppercase; cursor: pointer;
+            transition: all 0.3s; text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            border-color: var(--light-gold); color: var(--light-gold);
+            transform: translateY(-3px);
+        }
+        .hero-scroll {
+            position: absolute; bottom: 40px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ── SECTION BASE ── */
+        section { padding: 100px 5%; }
+        .section-label {
+            font-size: 0.7rem; letter-spacing: 5px;
+            text-transform: uppercase; color: var(--caramel);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--dark-brown); font-weight: 700;
+            line-height: 1.2;
+        }
+        .section-title em { font-style: italic; color: var(--caramel); }
+        .section-header { margin-bottom: 60px; }
+
+        /* ── STATS STRIP ── */
+        .stats {
+            background: var(--espresso); padding: 40px 5%;
+        }
+        .stats-inner {
+            max-width: 1000px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 20px; text-align: center;
+        }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem; font-weight: 700; color: var(--gold);
+        }
+        .stat-label {
+            font-size: 0.75rem; letter-spacing: 3px;
+            text-transform: uppercase; color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        /* ── GALLERY ── */
+        .gallery { background: var(--cream); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 260px 260px;
+            gap: 12px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .gallery-grid .g-item:first-child {
+            grid-row: span 2;
+        }
+        .g-item {
+            border-radius: 12px; overflow: hidden;
+            position: relative; cursor: pointer;
+        }
+        .g-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .g-item:hover img { transform: scale(1.08); }
+        .g-item-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(28,15,10,0.7) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.3s;
+            display: flex; align-items: flex-end; padding: 20px;
+        }
+        .g-item:hover .g-item-overlay { opacity: 1; }
+        .g-item-label {
+            color: white; font-size: 0.85rem;
+            letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        /* ── SPECIALS ── */
+        .specials { background: var(--warm-white); }
+        .specials .section-header { text-align: center; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px; max-width: 1100px; margin: 0 auto;
+        }
+        .product-card {
+            background: white; border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid var(--border);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+        .product-img {
+            height: 240px; overflow: hidden; position: relative;
+        }
+        .product-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .product-card:hover .product-img img { transform: scale(1.06); }
+        .product-tag {
+            position: absolute; top: 16px; left: 16px;
+            background: var(--espresso); color: var(--gold);
+            font-size: 0.65rem; letter-spacing: 3px;
+            text-transform: uppercase; padding: 5px 12px;
+            border-radius: 50px;
+        }
+        .product-body { padding: 28px; }
+        .product-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; color: var(--dark-brown);
+            margin-bottom: 8px;
+        }
+        .product-body p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        .product-footer {
+            display: flex; align-items: center;
+            justify-content: space-between; margin-top: 20px;
+        }
+        .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700; color: var(--caramel);
+        }
+        .add-btn {
+            background: var(--espresso); color: var(--light-gold);
+            border: none; padding: 10px 22px;
+            border-radius: 50px; cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem; letter-spacing: 2px;
+            text-transform: uppercase; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .add-btn:hover {
+            background: var(--caramel); color: var(--espresso);
+            transform: scale(1.05);
+        }
+
+        /* ── MENU ── */
+        .menu { background: var(--espresso); }
+        .menu .section-title { color: white; }
+        .menu .section-label { color: var(--light-gold); }
+        .menu-tabs {
+            display: flex; gap: 8px; margin-bottom: 48px; flex-wrap: wrap;
+        }
+        .menu-tab {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.6);
+            padding: 10px 24px; border-radius: 50px;
+            cursor: pointer; font-family: 'Jost', sans-serif;
+            font-size: 0.8rem; letter-spacing: 2px;
+            text-transform: uppercase; transition: all 0.3s;
+        }
+        .menu-tab.active, .menu-tab:hover {
+            background: var(--caramel); color: var(--espresso);
+            border-color: var(--caramel); font-weight: 600;
+        }
+        .menu-panel { display: none; }
+        .menu-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 16px; }
+        .menu-row {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; padding: 20px 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: background 0.3s;
+        }
+        .menu-row:hover { background: rgba(255,255,255,0.09); }
+        .menu-row-left h4 {
+            font-family: 'Playfair Display', serif;
+            color: white; font-size: 1rem; margin-bottom: 4px;
+        }
+        .menu-row-left p { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+        .menu-row-right {
+            display: flex; flex-direction: column;
+            align-items: flex-end; gap: 8px;
+        }
+        .menu-price {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold); font-size: 1.1rem; font-weight: 700;
+        }
+        .menu-add {
+            background: none; border: 1px solid rgba(201,125,58,0.4);
+            color: var(--caramel); padding: 5px 14px;
+            border-radius: 50px; cursor: pointer;
+            font-family: 'Jost', sans-serif; font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+        .menu-add:hover { background: var(--caramel); color: var(--espresso); }
+
+        /* ── ABOUT ── */
+        .about { background: var(--cream); }
+        .about-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .about-img-wrap {
+            position: relative;
+        }
+        .about-img-main {
+            width: 100%; height: 480px; border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+        .about-img-badge {
+            position: absolute; bottom: -20px; right: -20px;
+            background: var(--espresso); border-radius: 16px;
+            padding: 20px 28px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .about-img-badge .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem; font-weight: 700; color: var(--gold);
+        }
+        .about-img-badge .lbl {
+            font-size: 0.7rem; letter-spacing: 3px;
+            text-transform: uppercase; color: rgba(255,255,255,0.5);
+        }
+        .about-text p {
+            color: var(--text-muted); line-height: 1.9; margin-bottom: 18px;
+            font-size: 1rem; font-weight: 300;
+        }
+        .about-perks {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; margin: 32px 0;
+        }
+        .perk {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.85rem; color: var(--medium-brown);
+            font-weight: 500;
+        }
+        .perk-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--caramel)22, var(--gold)22);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; flex-shrink: 0;
+        }
+
+        /* ── CONTACT ── */
+        .contact { background: var(--dark-brown); }
+        .contact .section-title { color: white; }
+        .contact .section-label { color: var(--light-gold); }
+        .contact-inner {
+            display: grid; grid-template-columns: 1.2fr 1fr;
+            gap: 80px; align-items: start;
+            max-width: 1100px; margin: 0 auto;
+        }
+        .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+        .contact-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 24px 28px;
+            display: flex; gap: 16px; align-items: flex-start;
+        }
+        .contact-card-icon {
+            font-size: 1.5rem; padding-top: 2px;
+        }
+        .contact-card h4 {
+            color: var(--light-gold); font-size: 0.75rem;
+            letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;
+        }
+        .contact-card p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.7; }
+        .wa-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #25d366; color: white;
+            padding: 16px 32px; border-radius: 50px;
+            text-decoration: none; font-weight: 600;
+            font-size: 0.9rem; letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+            transition: all 0.3s; margin-top: 24px;
+        }
+        .wa-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(37,211,102,0.5);
+        }
+        .hours-grid {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 32px;
+        }
+        .hours-grid h3 {
+            font-family: 'Playfair Display', serif;
+            color: white; font-size: 1.3rem; margin-bottom: 20px;
+        }
+        .hour-row {
+            display: flex; justify-content: space-between;
+            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+            font-size: 0.9rem;
+        }
+        .hour-row:last-child { border-bottom: none; }
+        .hour-row .day { color: rgba(255,255,255,0.5); }
+        .hour-row .time { color: var(--light-gold); font-weight: 500; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--espresso); padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        footer p { color: rgba(255,255,255,0.3); font-size: 0.85rem; line-height: 1.8; }
+        footer span { color: var(--gold); }
+
+        /* ── CART MODAL ── */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6); z-index: 800;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open { display: flex; align-items: center; justify-content: center; }
+        .modal-box {
+            background: white; border-radius: 24px;
+            width: 90%; max-width: 500px;
+            max-height: 85vh; overflow-y: auto;
+            padding: 40px; position: relative;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+        .modal-close {
+            position: absolute; top: 20px; right: 24px;
+            background: var(--cream); border: none; border-radius: 50%;
+            width: 36px; height: 36px; font-size: 1.2rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s;
+        }
+        .modal-close:hover { background: var(--border); }
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; color: var(--dark-brown); margin-bottom: 28px;
+        }
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 0; border-bottom: 1px solid var(--border);
+        }
+        .cart-item-name { font-weight: 500; color: var(--dark-brown); }
+        .cart-item-price { color: var(--caramel); font-weight: 600; }
+        .cart-item-right { display: flex; align-items: center; gap: 12px; }
+        .qty-btn {
+            background: var(--cream); border: none;
+            width: 28px; height: 28px; border-radius: 50%;
+            cursor: pointer; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .qty-btn:hover { background: var(--border); }
+        .qty-num { font-weight: 600; min-width: 20px; text-align: center; }
+        .cart-empty { text-align: center; color: var(--text-muted); padding: 40px 0; }
+        .cart-total {
+            display: flex; justify-content: space-between;
+            padding: 20px 0; font-size: 1.1rem; font-weight: 600;
+            color: var(--dark-brown); border-top: 2px solid var(--border);
+            margin-top: 8px;
+        }
+        .checkout-btn {
+            width: 100%; padding: 18px;
+            background: linear-gradient(135deg, var(--caramel), var(--gold));
+            color: var(--espresso); border: none; border-radius: 50px;
+            font-family: 'Jost', sans-serif;
+            font-size: 1rem; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+            cursor: pointer; margin-top: 20px;
+            box-shadow: 0 8px 24px rgba(201,125,58,0.4);
+            transition: all 0.3s;
+        }
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(201,125,58,0.5);
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed; bottom: 32px; right: 32px;
+            background: var(--espresso); color: var(--light-gold);
+            padding: 14px 24px; border-radius: 50px;
+            font-size: 0.9rem; z-index: 9000;
+            transform: translateY(80px); opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+            border: 1px solid rgba(212,168,67,0.3);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            opacity: 0; transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── MOBILE ── */
+        .hamburger { display: none; background: none; border: none; cursor: pointer; }
+        @media (max-width: 900px) {
+            nav ul { display: none; }
+            .hamburger { display: block; color: white; font-size: 1.5rem; }
+            .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: unset; }
+            .gallery-grid .g-item:first-child { grid-row: span 1; }
+            .stats-inner { grid-template-columns: repeat(2,1fr); }
+            .about-img-badge { right: 10px; bottom: -10px; }
+        }
+        @media (max-width: 560px) {
+            .hero-title { font-size: 2.4rem; }
+            section { padding: 70px 5%; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .stats-inner { grid-template-columns: repeat(2,1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+    <div class="loader-icon">☕</div>
+    <div class="loader-text">Brewing your experience</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Header -->
+<header id="header">
+    <nav>
+        <a class="logo" href="#">
+            <div class="logo-icon">☕</div>
+            <div class="logo-words">
+                <h1>Yashmit Singh Cafe</h1>
+                <span>Premium Coffee Experience</span>
+            </div>
+        </a>
+        <ul>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#specials">Specials</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="cart-btn" onclick="openCart()">
+            🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <p class="hero-eyebrow">Est. 2015 · Muzaffarpur, Bihar</p>
+        <h1 class="hero-title">Where Every Cup<br>Tells a <em>Story</em></h1>
+        <p class="hero-sub">Premium coffee, artisan pastries & an experience you'll return for</p>
+        <div class="hero-buttons">
+            <a href="#specials" class="btn-primary">Explore Menu</a>
+            <a href="#contact" class="btn-outline">Order on WhatsApp</a>
+        </div>
+    </div>
+    <div class="hero-scroll">↓ <span>scroll</span></div>
+</section>
+
+<!-- Stats -->
+<div class="stats">
+    <div class="stats-inner">
+        <div class="reveal">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Years Serving</div>
+        </div>
+        <div class="reveal">
+            <div class="stat-num">5K+</div>
+            <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="reveal">
+            <div class="stat-num">30+</div>
+            <div class="stat-label">Menu Items</div>
+        </div>
+        <div class="reveal">
+            <div class="stat-num">⭐ 4.9</div>
+            <div class="stat-label">Customer Rating</div>
+        </div>
+    </div>
+</div>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+    <div class="section-header reveal">
+        <p class="section-label">Our Space</p>
+        <h2 class="section-title">A Glimpse of <em>Our World</em></h2>
+    </div>
+    <div class="gallery-grid">
+        <div class="g-item reveal">
+            <img src="https://images.unsplash.com/photo-1459755486867-b8d86cf246e2?w=600&h=600&fit=crop" alt="Cafe Ambiance" loading="lazy">
+            <div class="g-item-overlay"><span class="g-item-label">Our Ambiance</span></div>
+        </div>
+        <div class="g-item reveal">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&h=300&fit=crop" alt="Coffee Setup" loading="lazy">
+            <div class="g-item-overlay"><span class="g-item-label">Coffee Bar</span></div>
+        </div>
+        <div class="g-item reveal">
+            <img src="https://images.unsplash.com/photo-1495474472645-4c71bcdd2e18?w=600&h=300&fit=crop" alt="Latte Art" loading="lazy">
+            <div class="g-item-overlay"><span class="g-item-label">Latte Art</span></div>
+        </div>
+        <div class="g-item reveal">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&h=300&fit=crop" alt="Pastries" loading="lazy">
+            <div class="g-item-overlay"><span class="g-item-label">Pastries</span></div>
+        </div>
+        <div class="g-item reveal">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=300&fit=crop" alt="Coffee" loading="lazy">
+            <div class="g-item-overlay"><span class="g-item-label">Signature Brew</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- Specials -->
+<section class="specials" id="specials">
+    <div class="section-header reveal" style="text-align:center">
+        <p class="section-label">Chef's Pick</p>
+        <h2 class="section-title">Our <em>Specials</em></h2>
+    </div>
+    <div class="product-grid">
+        <div class="product-card reveal">
+            <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b3f7?w=500&h=350&fit=crop" alt="Espresso Supreme" loading="lazy">
+                <span class="product-tag">Bestseller</span>
+            </div>
+            <div class="product-body">
+                <h3>Espresso Supreme</h3>
+                <p>Bold Italian espresso blend with a rich golden crema. Pure, powerful, perfect.</p>
+                <div class="product-footer">
+                    <span class="price">$3.99</span>
+                    <button class="add-btn" onclick="addToCart('Espresso Supreme', 3.99)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card reveal">
+            <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&h=350&fit=crop" alt="Caramel Bliss" loading="lazy">
+                <span class="product-tag">Fan Favourite</span>
+            </div>
+            <div class="product-body">
+                <h3>Caramel Bliss</h3>
+                <p>Velvety espresso swirled with house-made caramel and silky steamed cream.</p>
+                <div class="product-footer">
+                    <span class="price">$5.49</span>
+                    <button class="add-btn" onclick="addToCart('Caramel Bliss', 5.49)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card reveal">
+            <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=500&h=350&fit=crop" alt="Iced Dream" loading="lazy">
+                <span class="product-tag">Summer Special</span>
+            </div>
+            <div class="product-body">
+                <h3>Iced Dream</h3>
+                <p>Chilled espresso over hand-cracked ice with a hint of vanilla. Refreshingly perfect.</p>
+                <div class="product-footer">
+                    <span class="price">$4.99</span>
+                    <button class="add-btn" onclick="addToCart('Iced Dream', 4.99)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Menu -->
+<section class="menu" id="menu">
+    <div class="section-header reveal">
+        <p class="section-label">What We Serve</p>
+        <h2 class="section-title" style="color:white">Full <em>Menu</em></h2>
+    </div>
+    <div class="menu-tabs reveal">
+        <button class="menu-tab active" onclick="switchTab('hot')">☕ Hot Drinks</button>
+        <button class="menu-tab" onclick="switchTab('cold')">❄️ Cold Drinks</button>
+        <button class="menu-tab" onclick="switchTab('food')">🍰 Food & Pastries</button>
+    </div>
+    <div class="menu-panel active" id="tab-hot">
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Espresso</h4><p>Single or double shot</p></div><div class="menu-row-right"><span class="menu-price">$2.99</span><button class="menu-add" onclick="addToCart('Espresso',2.99)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Cappuccino</h4><p>Espresso with steamed milk</p></div><div class="menu-row-right"><span class="menu-price">$4.49</span><button class="menu-add" onclick="addToCart('Cappuccino',4.49)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Latte</h4><p>Smooth creamy perfection</p></div><div class="menu-row-right"><span class="menu-price">$4.99</span><button class="menu-add" onclick="addToCart('Latte',4.99)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Macchiato</h4><p>Bold espresso with milk foam</p></div><div class="menu-row-right"><span class="menu-price">$4.49</span><button class="menu-add" onclick="addToCart('Macchiato',4.49)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Flat White</h4><p>Microfoam espresso delight</p></div><div class="menu-row-right"><span class="menu-price">$4.99</span><button class="menu-add" onclick="addToCart('Flat White',4.99)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Mocha</h4><p>Chocolate meets espresso</p></div><div class="menu-row-right"><span class="menu-price">$5.49</span><button class="menu-add" onclick="addToCart('Mocha',5.49)">+ Add</button></div></div>
+    </div>
+    <div class="menu-panel" id="tab-cold">
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Iced Coffee</h4><p>Refreshing cold brew</p></div><div class="menu-row-right"><span class="menu-price">$3.99</span><button class="menu-add" onclick="addToCart('Iced Coffee',3.99)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Frappuccino</h4><p>Blended ice coffee</p></div><div class="menu-row-right"><span class="menu-price">$5.49</span><button class="menu-add" onclick="addToCart('Frappuccino',5.49)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Cold Brew</h4><p>Smooth low-acid blend</p></div><div class="menu-row-right"><span class="menu-price">$4.49</span><button class="menu-add" onclick="addToCart('Cold Brew',4.49)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Iced Latte</h4><p>Creamy cold perfection</p></div><div class="menu-row-right"><span class="menu-price">$4.99</span><button class="menu-add" onclick="addToCart('Iced Latte',4.99)">+ Add</button></div></div>
+    </div>
+    <div class="menu-panel" id="tab-food">
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Croissant</h4><p>Buttery French pastry</p></div><div class="menu-row-right"><span class="menu-price">$3.99</span><button class="menu-add" onclick="addToCart('Croissant',3.99)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Blueberry Muffin</h4><p>Fresh baked daily</p></div><div class="menu-row-right"><span class="menu-price">$3.49</span><button class="menu-add" onclick="addToCart('Blueberry Muffin',3.49)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Chocolate Cake</h4><p>Rich and decadent slice</p></div><div class="menu-row-right"><span class="menu-price">$4.99</span><button class="menu-add" onclick="addToCart('Chocolate Cake',4.99)">+ Add</button></div></div>
+        <div class="menu-row reveal"><div class="menu-row-left"><h4>Cheesecake</h4><p>New York style favorite</p></div><div class="menu-row-right"><span class="menu-price">$5.49</span><button class="menu-add" onclick="addToCart('Cheesecake',5.49)">+ Add</button></div></div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="about-inner">
+        <div class="about-img-wrap reveal">
+            <div class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&h=500&fit=crop" alt="Our Cafe" loading="lazy">
+            </div>
+            <div class="about-img-badge">
+                <div class="num">10+</div>
+                <div class="lbl">Years of Craft</div>
+            </div>
+        </div>
+        <div class="about-text reveal">
+            <p class="section-label">Our Story</p>
+            <h2 class="section-title">Passion Brewed Into <em>Every Cup</em></h2>
+            <br>
+            <p>Welcome to Yashmit Singh Cafe — where passion meets perfection. Since 2015, we've been crafting specialty coffee and artisan pastries for coffee lovers in Muzaffarpur and beyond.</p>
+            <p>Our premium beans are carefully sourced from sustainable farms across Ethiopia, Colombia, and Costa Rica. Every single cup is crafted by our skilled baristas to deliver an unforgettable experience.</p>
+            <div class="about-perks">
+                <div class="perk"><div class="perk-icon">🌱</div> Ethically Sourced</div>
+                <div class="perk"><div class="perk-icon">👨‍🍳</div> Expert Baristas</div>
+                <div class="perk"><div class="perk-icon">🚚</div> WhatsApp Delivery</div>
+                <div class="perk"><div class="perk-icon">⭐</div> 4.9 Star Rated</div>
+            </div>
+            <a href="#contact" class="btn-primary">Visit Us Today</a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <div class="contact-inner">
+        <div>
+            <p class="section-label">Get In Touch</p>
+            <h2 class="section-title">Come Visit or <em>Order Now</em></h2>
+            <br><br>
+            <div class="contact-cards">
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon">📍</div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Krishna Puri Sekhpur<br>Ahiyapur, Muzaffarpur, Bihar</p>
+                    </div>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon">📞</div>
+                    <div>
+                        <h4>Phone & WhatsApp</h4>
+                        <p>+91 8210493461<br>Fast response — order via WhatsApp!</p>
+                    </div>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>hello@yashmitsingh.cafe<br>orders@yashmitsingh.cafe</p>
+                    </div>
+                </div>
+            </div>
+            <a href="https://wa.me/918210493461" class="wa-btn" target="_blank">
+                💬 Order on WhatsApp
+            </a>
+        </div>
+        <div class="hours-grid reveal">
+            <h3>Opening Hours</h3>
+            <div class="hour-row"><span class="day">Monday – Friday</span><span class="time">7:00 AM – 9:00 PM</span></div>
+            <div class="hour-row"><span class="day">Saturday</span><span class="time">8:00 AM – 10:00 PM</span></div>
+            <div class="hour-row"><span class="day">Sunday</span><span class="time">9:00 AM – 8:00 PM</span></div>
+            <div class="hour-row"><span class="day">Public Holidays</span><span class="time">10:00 AM – 6:00 PM</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p><span>Yashmit Singh Cafe</span> · Krishna Puri Sekhpur, Ahiyapur, Muzaffarpur</p>
+    <p>☕ Premium Quality &nbsp;|&nbsp; 🚚 WhatsApp Delivery &nbsp;|&nbsp; ⭐ Est. 2015</p>
+    <p style="margin-top:12px">&copy; 2026 Yashmit Singh Cafe. All rights reserved.</p>
+</footer>
+
+<!-- Cart Modal -->
+<div class="modal-overlay" id="cartModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeCart()">✕</button>
+        <h2 class="modal-title">Your Cart 🛒</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+            <span>Total</span>
+            <span>$<span id="cartTotal">0.00</span></span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Order via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+    // ── Loader ──
+    window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1200);
+    });
+
+    // ── Custom Cursor ──
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        setTimeout(() => {
+            ring.style.left = e.clientX + 'px';
+            ring.style.top = e.clientY + 'px';
+        }, 60);
+    });
+
+    // ── Sticky Header ──
+    window.addEventListener('scroll', () => {
+        document.getElementById('header').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Reveal on Scroll ──
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('visible'), i * 80);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Menu Tabs ──
+    function switchTab(tab) {
+        document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // ── Cart ──
+    let cart = [];
+
+    function addToCart(name, price) {
+        const existing = cart.find(i => i.name === name);
+        if (existing) existing.qty++;
+        else cart.push({ name, price, qty: 1 });
+        updateCartUI();
+        showToast('✅ ' + name + ' added!');
+    }
+
+    function updateCartUI() {
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('cartCount').textContent = count;
+        document.getElementById('cartTotal').textContent = total.toFixed(2);
+
+        const container = document.getElementById('cartItems');
+        if (cart.length === 0) {
+            container.innerHTML = '<div class="cart-empty">🛒 Your cart is empty</div>';
+            return;
+        }
+        container.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+                <div>
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+                </div>
+                <div class="cart-item-right">
+                    <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+                    <span class="qty-num">${item.qty}</span>
+                    <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function changeQty(idx, delta) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        updateCartUI();
+    }
+
+    function openCart() {
+        updateCartUI();
+        document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeCart() {
+        document.getElementById('cartModal').classList.remove('open');
+    }
+
+    document.getElementById('cartModal').addEventListener('click', e => {
+        if (e.target === document.getElementById('cartModal')) closeCart();
+    });
+
+    function checkout() {
+        if (cart.length === 0) { showToast('⚠️ Your cart is empty!'); return; }
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const items = cart.map(i => `${i.name} x${i.qty}`).join(', ');
+        const msg = encodeURIComponent(`Hi Yashmit Singh Cafe! 👋\n\nI'd like to order:\n${items}\n\nTotal: $${total.toFixed(2)}\n\nPlease confirm my order!`);
+        window.open(`https://wa.me/918210493461?text=${msg}`, '_blank');
+        cart = []; updateCartUI(); closeCart();
+        showToast('🎉 Order sent via WhatsApp!');
+    }
+
+    // ── Toast ──
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // ── Mobile Menu ──
+    function toggleMenu() {
+        const ul = document.querySelector('nav ul');
+        ul.style.display = ul.style.display === 'flex' ? 'none' : 'flex';
+        ul.style.flexDirection = 'column';
+        ul.style.position = 'absolute';
+        ul.style.top = '80px'; ul.style.left = '0'; ul.style.right = '0';
+        ul.style.background = 'rgba(28,15,10,0.97)';
+        ul.style.padding = '20px 5%';
+    }
+</script>
+</body>
+</html>
